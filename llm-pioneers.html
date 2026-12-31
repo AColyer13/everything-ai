@@ -3,14 +3,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM Pioneers · Everything AI</title>
 <meta name="description" content="The fathers of LLMs: Goodfellow, Karpathy, Radford and more, plus a tour of Karpathy&#x27;s GitHub">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/llm-pioneers.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="LLM Pioneers · Everything AI">
+<meta property="og:description" content="The fathers of LLMs: Goodfellow, Karpathy, Radford and more, plus a tour of Karpathy&#x27;s GitHub">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/llm-pioneers.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Pioneers · Everything AI">
+<meta name="twitter:description" content="The fathers of LLMs: Goodfellow, Karpathy, Radford and more, plus a tour of Karpathy&#x27;s GitHub">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html">Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html" class=active>LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html">Loops</a></div></details><details class="nav-group"><summary>Build</summary><div class="nav-group-links"><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group current"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html" class="active" aria-current="page">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#ian-goodfellow">Ian Goodfellow</a><a href="#andrej-karpathy">Andrej Karpathy</a><a href="#karpathy-s-github-projects-explained">Karpathy's GitHub projects, explained</a><a href="#alec-radford">Alec Radford</a><a href="#the-common-thread">The common thread</a><a href="#sources-for-the-extra-pioneers">Sources for the extra pioneers</a></aside><main><h1>LLM Pioneers</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#ian-goodfellow">Ian Goodfellow</a><a href="#andrej-karpathy">Andrej Karpathy</a><a href="#karpathy-s-github-projects-explained">Karpathy's GitHub projects, explained</a><a href="#alec-radford">Alec Radford</a><a href="#the-common-thread">The common thread</a><a href="#sources-for-the-extra-pioneers">Sources for the extra pioneers</a></nav></details></aside><main id="main"><h1>LLM Pioneers</h1>
 <p class="lede">The "fathers of LLMs": three researchers whose work shaped modern generative AI: Ian Goodfellow, Andrej Karpathy and Alec Radford. Each section covers what they researched and built, with a timeline. Karpathy also gets a full tour of his GitHub projects, and a final section covers more pioneers: Sutskever, the Transformer authors and the people behind word2vec, attention, BERT, scaling laws, FlashAttention and QLoRA.</p>
 <div class="callout note"><strong class="t">About this page</strong><p>"Fathers of LLMs" is an informal label, not an official title. Goodfellow's GANs generate images rather than text, but his work opened the generative era that Radford and Karpathy took to language models. The field's earliest founders (Turing, McCarthy, Minsky, Hinton, Bengio and LeCun) are on the <a href="pioneers.html">AI Pioneers</a> page. Timelines come from public sources (Wikipedia, GitHub and the authors' own pages) and may lag behind recent career moves.</p></div>
 
@@ -23,7 +37,7 @@
 <li><strong><em>Deep Learning</em> (2016).</strong> First author of the standard textbook, written with Bengio and Courville and free to read online.</li>
 </ul>
 <h3 id="timeline">Timeline</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>When</th><th>Event</th></tr>
 <tr><td>Early</td><td>Studied at Stanford (BS and MS, with Andrew Ng)</td></tr>
 <tr><td>2014</td><td>Publishes the GAN paper and the adversarial-examples work</td></tr>
@@ -34,7 +48,7 @@
 <tr><td>2019</td><td>Joins Apple as director of machine learning in the Special Projects Group</td></tr>
 <tr><td>2022</td><td>Leaves Apple, then joins Google DeepMind as a research scientist</td></tr>
 <tr><td>2025</td><td>Wikipedia notes a departure from Google, flagged there as needing a citation, so treat it as unconfirmed (we found no news report of where he went)</td></tr>
-</table>
+</table></div>
 
 <h2 id="andrej-karpathy">Andrej Karpathy</h2>
 <p>Karpathy is a researcher, engineer and teacher known for making deep learning understandable. He helped found OpenAI, ran computer vision for Tesla Autopilot, and then built a large following by teaching how language models work from scratch.</p>
@@ -49,7 +63,7 @@
 <li><strong>"Vibe coding" (Feb 2025).</strong> Coined the term for building software by prompting an AI and accepting its output.</li>
 </ul>
 <h3 id="timeline-2">Timeline</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>When</th><th>Event</th></tr>
 <tr><td>1986</td><td>Born in Bratislava; moves to Toronto at 15</td></tr>
 <tr><td>2009 / 2011</td><td>Bachelor's at the University of Toronto; master's at the University of British Columbia</td></tr>
@@ -63,7 +77,7 @@
 <tr><td>Feb 2025</td><td>Coins "vibe coding"</td></tr>
 <tr><td>Feb 2026</td><td>Publishes <code>microgpt</code></td></tr>
 <tr><td>May 2026</td><td>Announces (May 19) that he is joining Anthropic's pretraining research effort</td></tr>
-</table>
+</table></div>
 
 <h2 id="karpathy-s-github-projects-explained">Karpathy's GitHub projects, explained</h2>
 <p>Profile: <a href="https://github.com/karpathy" target="_blank" rel="noopener">github.com/karpathy</a>. This section assumes you have never opened GitHub. If you have, skip to the <a href="#project-map">project map</a>.</p>
@@ -78,7 +92,7 @@
 <h3 id="project-map">Project map</h3>
 <p>The 15 projects fall into three groups. Within each group they are listed in a sensible order to learn them. Star counts are rounded and from GitHub when this page was written, so they will drift. Difficulty is a suggestion based on reading the descriptions, not an official rating.</p>
 
-<table>
+<div class="table-wrap"><table>
 <tr><th>Group</th><th>Project</th><th>In one line</th><th>Popularity</th><th>Suggested level</th></tr>
 <tr><td rowspan="6"><strong>A. Learn how AI works</strong><br>small, readable teaching code</td><td><a href="#micrograd">micrograd</a></td><td>How a network learns from its mistakes</td><td>19k stars</td><td>Beginner</td></tr>
 <tr><td><a href="#char-rnn">char-rnn</a></td><td>An early AI that writes text one letter at a time</td><td>12k stars</td><td>Historic</td></tr>
@@ -95,7 +109,7 @@
 <tr><td><a href="#reader3">reader3</a></td><td>Read a book with an AI next to you</td><td>3.9k stars</td><td>Beginner</td></tr>
 <tr><td><a href="#rendergit">rendergit</a></td><td>Turn a whole code project into one web page</td><td>2.5k stars</td><td>Beginner</td></tr>
 <tr><td><a href="#arxiv-sanity-lite">arxiv-sanity-lite</a></td><td>A recommender for research papers</td><td>1.7k stars</td><td>Beginner</td></tr>
-</table>
+</table></div>
 
 <h3 id="group-a-learn-how-ai-works">Group A: learn how AI works</h3>
 
@@ -193,7 +207,7 @@
 <li><strong>Whisper (2022).</strong> A robust speech-recognition and translation model trained on a large amount of weakly supervised audio.</li>
 </ul>
 <h3 id="timeline-3">Timeline</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>When</th><th>Event</th></tr>
 <tr><td>2015</td><td>DCGAN paper</td></tr>
 <tr><td>2017</td><td>Unsupervised sentiment neuron</td></tr>
@@ -204,7 +218,7 @@
 <tr><td>2022</td><td>Whisper</td></tr>
 <tr><td>Dec 2024</td><td>Reported to leave OpenAI for independent research</td></tr>
 <tr><td>2025</td><td>Reported to advise Thinking Machines Lab</td></tr>
-</table>
+</table></div>
 
 <h2 id="more-pioneers">More pioneers of language models</h2>
 <p>The three people above are not the whole story. These researchers built other pieces that every modern LLM relies on. The first two get fuller write-ups, then a table covers the rest.</p>
@@ -226,7 +240,7 @@
 </ul>
 
 <h3 id="others-who-built-key-pieces">Others who built key pieces</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Person</th><th>Contribution</th><th>When</th><th>Why it matters for LLMs</th></tr>
 <tr><td>Tomas Mikolov</td><td>Recurrent neural network language models, then <strong>word2vec</strong></td><td>2010 to 2013</td><td>Turned words into vectors where arithmetic mirrors meaning, the idea behind embeddings</td></tr>
 <tr><td>Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio</td><td><strong>Attention</strong> for machine translation</td><td>2014</td><td>Let a network look back at the source words it needs. The Transformer later built everything on this</td></tr>
@@ -236,7 +250,7 @@
 <tr><td>Jordan Hoffmann and colleagues at DeepMind</td><td><strong>Chinchilla</strong></td><td>2022</td><td>Showed that models of that era were undertrained and should see far more tokens for their size. See the Chinchilla rule on <a href="llm.html">Creating an LLM</a></td></tr>
 <tr><td>Tri Dao</td><td><strong>FlashAttention</strong></td><td>2022</td><td>A faster, memory-efficient way to compute attention that made long contexts and cheaper training practical</td></tr>
 <tr><td>Tim Dettmers</td><td><strong>bitsandbytes and QLoRA</strong></td><td>2022 to 2023</td><td>4-bit quantization and QLoRA let people fine-tune large models on a single consumer GPU. See <a href="fine-tuning.html">Finetuning an LLM</a></td></tr>
-</table>
+</table></div>
 <div class="callout note"><strong class="t">Check current roles</strong><p>These people change jobs often, and our sources for current affiliations were thin, so this section sticks to what they built. The papers named above are the reliable part.</p></div>
 
 <h2 id="the-common-thread">The common thread</h2>
@@ -249,6 +263,6 @@
 <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention</a> · <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA</a> · <a href="https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/" target="_blank" rel="noopener">SSI partners with NVIDIA (TechCrunch)</a></li>
 </ul>
 <div class="pager"><a href="pioneers.html">← AI Pioneers</a><a href="glossary.html">Glossary →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>

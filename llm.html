@@ -3,14 +3,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Creating an LLM · Everything AI</title>
 <meta name="description" content="Build a language model from scratch on one GPU">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/llm.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="Creating an LLM · Everything AI">
+<meta property="og:description" content="Build a language model from scratch on one GPU">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/llm.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creating an LLM · Everything AI">
+<meta name="twitter:description" content="Build a language model from scratch on one GPU">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html" class=active>Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html">Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html">Loops</a></div></details><details class="nav-group current"><summary>Build</summary><div class="nav-group-links"><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html" class="active" aria-current="page">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#summary">Summary</a><a href="#what-fits-on-your-hardware">What fits on your hardware</a><a href="#the-build-at-a-glance">The build at a glance</a><a href="#step-by-step">Step-by-step</a><a href="#starter-configuration-125m-parameters">Starter configuration (~125M parameters)</a><a href="#scaling-up-when-to-rent-gpus">Scaling up: when to rent GPUs</a><a href="#learning-path-and-reference-code">Learning path and reference code</a><a href="#sources">Sources</a></aside><main><h1>Creating an LLM</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#summary">Summary</a><a href="#what-fits-on-your-hardware">What fits on your hardware</a><a href="#the-build-at-a-glance">The build at a glance</a><a href="#step-by-step">Step-by-step</a><a href="#starter-configuration-125m-parameters">Starter configuration (~125M parameters)</a><a href="#scaling-up-when-to-rent-gpus">Scaling up: when to rent GPUs</a><a href="#learning-path-and-reference-code">Learning path and reference code</a><a href="#sources">Sources</a></nav></details></aside><main id="main"><h1>Creating an LLM</h1>
 <p class="lede">Building a language model from scratch: what fits on one RTX 5070 Ti, the seven stages, a starter configuration, and when to rent GPUs. Written Nov 4, 2026 by Adam.</p>
 <div class="callout note"><strong class="t">About this page</strong><p>This page is a practical guide. It puts the ideas from <a href="deep-learning.html">Deep Learning</a> (transformers, optimizers) and <a href="generative-ai.html">Generative AI</a> (tokens, pretraining) into a hands-on project. Times, memory and costs are estimates, good to within a factor of about 2. The companion page is <a href="fine-tuning.html">Finetuning an LLM</a>.</p></div>
 
@@ -21,14 +35,14 @@
 
 <h2 id="what-fits-on-your-hardware">What fits on your hardware</h2>
 <p>A 125M model is the sweet spot for an RTX 5070 Ti: about 15 hours of training for a compute-optimal run. Beyond about 350M parameters, training runs take weeks locally and memory gets tight.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Model size</th><th>Training tokens</th><th>Est. time on 5070 Ti</th><th>Training memory</th><th>What you get</th></tr>
 <tr><td>~10M</td><td>~200M (TinyStories-scale)</td><td>~5–10 min</td><td>&lt; 2 GB</td><td>Coherent children's stories; proves the code works</td></tr>
 <tr><td>~125M (GPT-2 small)</td><td>2.5B (compute-optimal)</td><td>~15 hours</td><td>~4–8 GB</td><td>Fluent English, weak facts and reasoning</td></tr>
 <tr><td>~125M</td><td>10B</td><td>~2.5 days</td><td>~4–8 GB</td><td>Roughly original GPT-2 small quality</td></tr>
 <tr><td>~350M</td><td>7B</td><td>~5 days</td><td>~10–14 GB</td><td>Better fluency; still no real reasoning</td></tr>
 <tr><td>~1B</td><td>20B</td><td>~6 weeks</td><td>Does not fit without sharding tricks</td><td>Rent GPUs instead</td></tr>
-</table>
+</table></div>
 <h3 id="how-the-estimates-were-made">How the estimates were made</h3>
 <ul>
 <li><strong>Compute:</strong> training compute is about 6 × parameters × tokens. The card peaks at about 88 TFLOPS BF16 dense. Real training reaches roughly 40% of peak, so about 35 TFLOPS.</li>
@@ -56,7 +70,7 @@
 
 <h2 id="starter-configuration-125m-parameters">Starter configuration (~125M parameters)</h2>
 <p>This is GPT-2 small's shape with modern components, sized for one 16 GB card. For the 10M test run, use 6 layers, 6 heads, width 384 and context 256 on TinyStories. That is about 10M non-embedding parameters; use a small 4k to 8k vocabulary, because a 50k GPT-2 vocabulary would add about 19M embedding parameters.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Setting</th><th>Value</th></tr>
 <tr><td>Layers / attention heads / width</td><td>12 / 12 / 768</td></tr>
 <tr><td>Context length</td><td>1,024 tokens</td></tr>
@@ -67,17 +81,17 @@
 <tr><td>Optimizer</td><td>AdamW, betas 0.9 / 0.95, weight decay 0.1, grad clip 1.0</td></tr>
 <tr><td>Precision</td><td>BF16 autocast, <code>torch.compile</code> on</td></tr>
 <tr><td>Checkpoints</td><td>Every ~1 hour (enables resuming after a crash)</td></tr>
-</table>
+</table></div>
 <div class="callout tip"><strong class="t">Out of memory?</strong><p>Halve the micro-batch and double the accumulation. The effective batch stays the same.</p></div>
 
 <h2 id="scaling-up-when-to-rent-gpus">Scaling up: when to rent GPUs</h2>
 <p>Rent an 8×H100 node once you want a model that can hold a basic conversation. A few hundred dollars there buys more than a month of local training. Karpathy's <a href="https://github.com/karpathy/nanochat" target="_blank" rel="noopener">nanochat</a> runs the full pipeline on such a node with a single script (see the <a href="llm-pioneers.html#nanochat">LLM Pioneers</a> page).</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>nanochat run</th><th>Parameters</th><th>Time on 8×H100</th><th>Approx. cost</th><th>Result</th></tr>
 <tr><td>d20 (original Oct 2025 speedrun; the repo's current speedrun is faster and cheaper)</td><td>~561M</td><td>~4 hours</td><td>~$100</td><td>Basic chatbot, "like talking to a kindergartener"</td></tr>
 <tr><td>GPT-2 reference</td><td>d24–d26</td><td>~1.65–3 hours</td><td>~$40–75</td><td>Matches or beats 2019 GPT-2 on the CORE benchmark</td></tr>
 <tr><td>d32 (per a fork's README)</td><td>1.9B, trained on 38B tokens</td><td>~33 hours</td><td>~$800</td><td>A larger, slower run</td></tr>
-</table>
+</table></div>
 <p>Costs assume about $24/hour for the node; spot pricing can be much lower. The same code also runs on one GPU with gradient accumulation, just about 8× slower than a full node. The 5070 Ti has roughly a tenth of an H100's training throughput, so a d20 run at home would take on the order of weeks (approximate).</p>
 
 <h2 id="learning-path-and-reference-code">Learning path and reference code</h2>
@@ -101,6 +115,6 @@
 <li><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., Training Compute-Optimal Large Language Models (Chinchilla, 2022)</a></li>
 </ul>
 <div class="pager"><a href="hardware.html">← Hardware</a><a href="fine-tuning.html">Finetuning an LLM →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>

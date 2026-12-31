@@ -3,14 +3,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loops · Everything AI</title>
 <meta name="description" content="Repeatable loops for agents, engineering, research and writing">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/loops.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="Loops · Everything AI">
+<meta property="og:description" content="Repeatable loops for agents, engineering, research and writing">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/loops.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loops · Everything AI">
+<meta name="twitter:description" content="Repeatable loops for agents, engineering, research and writing">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html" class=active>Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group current"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html" class="active" aria-current="page">Loops</a></div></details><details class="nav-group"><summary>Build</summary><div class="nav-group-links"><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#ai-agents">AI agents</a><a href="#software-engineering">Software engineering</a><a href="#management-and-quality">Management and quality</a><a href="#product-and-design">Product and design</a><a href="#data-and-ml">Data and ML</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#template-for-a-new-loop">Template for a new loop</a><a href="#rules-for-every-loop">Rules for every loop</a><a href="#sources">Sources</a></aside><main><h1>Loops</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#ai-agents">AI agents</a><a href="#software-engineering">Software engineering</a><a href="#management-and-quality">Management and quality</a><a href="#product-and-design">Product and design</a><a href="#data-and-ml">Data and ML</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#template-for-a-new-loop">Template for a new loop</a><a href="#rules-for-every-loop">Rules for every loop</a><a href="#sources">Sources</a></nav></details></aside><main id="main"><h1>Loops</h1>
 <p class="lede">44 repeatable loops for agents, engineering, management, product, data science, research and writing. Each one lists where it comes from, what each stage or worker does, and when it stops. To design a new loop, start here and borrow the stage you are missing.</p>
 <div class="callout note"><strong class="t">About this page</strong><p>This page is a reference collection. Loops marked ★ come from Andrej Karpathy (see <a href="llm-pioneers.html">LLM Pioneers</a>). Click a loop to open it.</p></div>
 <div class="loopbar"><button type="button" id="loops-open">Expand all</button><button type="button" id="loops-close">Collapse all</button></div>
@@ -69,7 +83,7 @@
 <details class="loop" id="critical-response-process"><summary><span class="lname">Critical Response Process</span><span class="lflow">Meaning → Writer's questions → Neutral questions → Opinions</span></summary><div class="lbody"><p class="lmeta"><strong>Origin:</strong> Liz Lerman's feedback method, widely used in writing workshops. For getting feedback from people (or agents) without derailing the writer.</p><ol class="lsteps"><li><strong>Statements of meaning:</strong> Readers say what struck them and what worked.</li><li><strong>Writer's questions:</strong> The writer asks about the specific parts they're unsure of.</li><li><strong>Neutral questions:</strong> Readers ask questions without hidden opinions ("What's the goal of the opening?" rather than "Why is the opening so slow?").</li><li><strong>Opinions, with permission:</strong> Readers offer opinions only if the writer agrees to hear them.</li><li><strong>Revise:</strong> The writer decides which feedback to use.</li></ol><p class="lexit"><strong>Exit:</strong> The writer has a revision plan. Run another round on the next draft.</p></div></details>
 <h2 id="template-for-a-new-loop">Template for a new loop</h2>
 <p>Answer all nine questions before running a new loop. A blank answer usually means the loop will stall or never stop.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Question</th><th>What to decide</th><th>Example (Team-solve)</th></tr>
 <tr><td>Goal</td><td>What does "done" mean, in one sentence?</td><td>All acceptance tests pass.</td></tr>
 <tr><td>Stages</td><td>What runs, in what order?</td><td>Plan → 2 Ideators → Solver → Manager → Repair → Test.</td></tr>
@@ -80,7 +94,7 @@
 <tr><td>Escalation</td><td>What happens when the cap is hit?</td><td>Hand off to a human with notes.</td></tr>
 <tr><td>Memory</td><td>Where do the lessons go?</td><td><code>reflections.md</code></td></tr>
 <tr><td>Handoff</td><td>What does the next loop receive?</td><td>A next-steps note and a passing branch.</td></tr>
-</table>
+</table></div>
 
 <h2 id="rules-for-every-loop">Rules for every loop</h2>
 <ol class="steps">
@@ -109,6 +123,6 @@
 <li><a href="https://arxiv.org/abs/2603.28052" target="_blank" rel="noopener">Lee et al.: Meta-Harness, End-to-End Optimization of Model Harnesses (arXiv 2603.28052)</a></li>
 </ul>
 <div class="pager"><a href="fine-tuning.html">← Finetuning an LLM</a><a href="history.html">History of AI →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>

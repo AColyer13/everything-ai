@@ -3,44 +3,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Machine Learning · Everything AI</title>
 <meta name="description" content="Regression, classification, clustering, ensembles, recommenders">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/machine-learning.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="Machine Learning · Everything AI">
+<meta property="og:description" content="Regression, classification, clustering, ensembles, recommenders">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/machine-learning.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Machine Learning · Everything AI">
+<meta name="twitter:description" content="Regression, classification, clustering, ensembles, recommenders">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html" class=active>Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html">Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group current"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html" class="active" aria-current="page">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html">Loops</a></div></details><details class="nav-group"><summary>Build</summary><div class="nav-group-links"><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#the-big-picture">The big picture</a><a href="#the-ml-pipeline">The ML pipeline</a><a href="#generalization-overfitting-and-underfitting">Generalization: overfitting and underfitting</a><a href="#regression">Regression</a><a href="#classification">Classification</a><a href="#unsupervised-learning">Unsupervised learning</a><a href="#ensemble-learning">Ensemble learning</a><a href="#recommender-systems">Recommender systems</a><a href="#where-tensorflow-and-pytorch-fit-in">Where TensorFlow and PyTorch fit in</a><a href="#rules-of-thumb-and-project-habits">Rules of thumb and project habits</a></aside><main><h1>Machine Learning</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#the-big-picture">The big picture</a><a href="#the-ml-pipeline">The ML pipeline</a><a href="#generalization-overfitting-and-underfitting">Generalization: overfitting and underfitting</a><a href="#regression">Regression</a><a href="#classification">Classification</a><a href="#unsupervised-learning">Unsupervised learning</a><a href="#ensemble-learning">Ensemble learning</a><a href="#recommender-systems">Recommender systems</a><a href="#where-tensorflow-and-pytorch-fit-in">Where TensorFlow and PyTorch fit in</a><a href="#rules-of-thumb-and-project-habits">Rules of thumb and project habits</a></nav></details></aside><main id="main"><h1>Machine Learning</h1>
 <p class="lede">Machine learning is software that improves at a task by learning patterns from examples instead of following hand-written rules. This page walks from the core ideas to the algorithms you will reach for most.</p>
 
 <h2 id="the-big-picture">The big picture</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Type</th><th>You give it</th><th>It learns to</th><th>Examples</th></tr>
 <tr><td>Supervised</td><td>Inputs with known answers (labels)</td><td>Predict the label for new inputs</td><td>Price prediction, spam detection</td></tr>
 <tr><td>Unsupervised</td><td>Inputs only</td><td>Find structure</td><td>Customer segments, anomaly detection</td></tr>
 <tr><td>Reinforcement</td><td>An environment and rewards</td><td>Choose actions that earn more reward</td><td>Game playing, robotics</td></tr>
-</table>
+</table></div>
 <p>Supervised problems split in two. If the target is a <strong>number</strong> (sales next month), it is <strong>regression</strong>. If the target is a <strong>category</strong> (fraud or not), it is <strong>classification</strong>.</p>
 <div class="callout live"><strong class="t">Practical tip</strong><p>A quick test: count the distinct values the target can take. A handful of unrelated labels such as colours means classification. A quantity that can take many values means regression. If you have many classes, check whether splitting the problem into several simpler models works better, because accuracy often falls as the number of classes grows.</p></div>
 
 <h2 id="the-ml-pipeline">The ML pipeline</h2>
 <ol class="steps">
 <li><strong>Define the problem</strong> and the metric that counts as success.</li>
-<li><strong>Prepare data:</strong> clean, encode categories, scale, split.</li>
+<li><strong>Split first,</strong> then clean. Fit encoders, imputers and scalers on the training data only, and apply those fitted transformers to validation and test data.</li>
 <li><strong>Train</strong> one or more models on the training set.</li>
-<li><strong>Evaluate</strong> on data the model has not seen.</li>
-<li><strong>Tune and compare</strong> models and settings.</li>
+<li><strong>Tune and compare</strong> models and settings on training folds or a validation set.</li>
+<li><strong>Evaluate once</strong> on the held-out test set, which the model has not seen.</li>
 <li><strong>Deploy and monitor</strong> (MLOps): track performance, retrain when data drifts.</li>
 </ol>
 
 <h2 id="generalization-overfitting-and-underfitting">Generalization: overfitting and underfitting</h2>
 <p>A model should do well on <em>new</em> data, not just the data it studied.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th></th><th>Underfitting</th><th>Overfitting</th></tr>
 <tr><td>Symptom</td><td>Poor on training <em>and</em> test data</td><td>Great on training, poor on test</td></tr>
 <tr><td>Cause</td><td>Model too simple or too few features</td><td>Model memorized noise</td></tr>
 <tr><td>Fixes</td><td>More capacity, better features</td><td>More data, simpler model, regularization, cross-validation, early stopping</td></tr>
-</table>
+</table></div>
 <pre><code>from sklearn.model_selection import train_test_split, cross_val_score
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
@@ -69,16 +83,16 @@ print("RMSE", mean_squared_error(y_test, pred) ** 0.5, "R2", r2_score(y_test, pr
 
 <h2 id="classification">Classification</h2>
 <h3 id="choosing-a-metric">Choosing a metric</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Metric</th><th>Answers</th><th>Prefer when</th></tr>
 <tr><td>Accuracy</td><td>What share was right?</td><td>Classes are balanced</td></tr>
 <tr><td>Precision</td><td>Of those flagged positive, how many truly were?</td><td>False alarms are costly (spam filter)</td></tr>
 <tr><td>Recall</td><td>Of all true positives, how many did we catch?</td><td>Misses are costly (disease screening)</td></tr>
 <tr><td>F1</td><td>Balance of precision and recall</td><td>Imbalanced classes</td></tr>
 <tr><td>ROC-AUC</td><td>How well does it rank positives above negatives?</td><td>Comparing models across thresholds</td></tr>
-</table>
+</table></div>
 <h3 id="algorithms">Algorithms</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Algorithm</th><th>Idea</th><th>Strengths</th><th>Watch out for</th></tr>
 <tr><td>Naive Bayes</td><td>Bayes' theorem assuming features are independent</td><td>Fast, good for text</td><td>Independence is rarely true</td></tr>
 <tr><td>k-Nearest Neighbors</td><td>Vote among the k closest training points</td><td>Simple, no training</td><td>Slow on big data; needs scaling</td></tr>
@@ -86,7 +100,7 @@ print("RMSE", mean_squared_error(y_test, pred) ** 0.5, "R2", r2_score(y_test, pr
 <tr><td>Random forest</td><td>Many trees on random subsets, averaged</td><td>Robust, strong default</td><td>Less interpretable</td></tr>
 <tr><td>SVM</td><td>Widest-margin boundary between classes</td><td>Good in high dimensions</td><td>Scale first; slow on huge data</td></tr>
 <tr><td>Stochastic gradient descent</td><td>Update the model a little per example</td><td>Scales to large data</td><td>Sensitive to learning rate</td></tr>
-</table>
+</table></div>
 <pre><code>from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report
 
@@ -110,25 +124,25 @@ df["segment"] = km.labels_</code></pre>
 <h3 id="outlier-and-anomaly-detection">Outlier and anomaly detection</h3>
 <p>Find points that do not fit: far from neighbours (k-NN distance), isolated by random splits (isolation forest), or low-probability under a model. The <strong>PyOD</strong> library bundles many detectors.</p>
 <h3 id="dimensionality-reduction">Dimensionality reduction</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Method</th><th>Use it to</th></tr>
 <tr><td>PCA</td><td>Compress correlated features into fewer uncorrelated components that keep most of the variance</td></tr>
 <tr><td>SVD</td><td>The matrix factorization underneath PCA and recommenders</td></tr>
 <tr><td>ICA</td><td>Separate mixed signals into independent sources</td></tr>
 <tr><td>MCA</td><td>PCA's counterpart for categorical data</td></tr>
-</table>
+</table></div>
 <pre><code>from sklearn.decomposition import PCA
 pca = PCA(n_components=0.95).fit(X)      # keep 95% of variance
 print(pca.n_components_, pca.explained_variance_ratio_.cumsum())</code></pre>
 
 <h2 id="ensemble-learning">Ensemble learning</h2>
 <p>Several models together usually beat one. Errors that differ between models cancel out.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Method</th><th>How it combines</th><th>Main benefit</th><th>Example</th></tr>
 <tr><td>Bagging</td><td>Train in parallel on random resamples; average or vote</td><td>Reduces variance</td><td>Random forest</td></tr>
 <tr><td>Boosting</td><td>Train in sequence, each fixing the last one's mistakes</td><td>Reduces bias</td><td>AdaBoost, Gradient Boosting, XGBoost</td></tr>
 <tr><td>Stacking</td><td>A final model learns how to weight the others</td><td>Squeezes out extra accuracy</td><td>StackingClassifier</td></tr>
-</table>
+</table></div>
 <pre><code>from sklearn.ensemble import GradientBoostingClassifier, VotingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
@@ -202,13 +216,13 @@ vote = VotingClassifier([("lr", LogisticRegression(max_iter=1000)),
 <h3 id="delivering-a-model">Delivering a model</h3>
 <ul>
 <li><strong>Save the scaler and the model together</strong> (pickle or joblib). New data goes through the same fitted scaler (<code>transform</code>, never <code>fit</code>) with the <strong>same column order</strong> as training, and predictions may need an inverse transform back to real units.</li>
-<li><strong>Test-time rules (example: the Mercedes dataset):</strong> decide zero-variance columns from the training set only. Fit label encoders on train and test combined so unseen categories do not break prediction (a common shortcut; a stricter option is an encoder fitted on train only that handles unknown categories). Fit PCA on train and only transform test. Wrap the steps in a reusable, documented function: no process should be manual.</li>
+<li><strong>Test-time rules (example: the Mercedes dataset):</strong> decide zero-variance columns from the training set only. Fit encoders on the training data only, for example <code>OneHotEncoder(handle_unknown="ignore")</code> inside a pipeline, so unseen categories at prediction time do not break the model. Fit PCA on train and only transform test. Wrap the steps in a reusable, documented function: no process should be manual.</li>
 <li><strong>MLOps:</strong> three phases (design, model development, operations) with CI/CD; tools include MLflow, DVC and H2O.</li>
 <li><strong>Library breakage:</strong> newer pandas errors on <code>df.corr()</code> with text columns (use <code>numeric_only=True</code>) and newer scikit-learn makes many optional parameters keyword-only. Read the error and the docs.</li>
 <li><strong>Typical project timeline (varies widely):</strong> data collection 1 to 2 weeks, pre-processing 2.5 to 3 months, then feasibility; 1 to 2 months of support after delivery; retrain after 7 to 8 months or a data shift.</li>
 <li><strong>Interview advice:</strong> write code yourself rather than leaning on autocomplete (live-coding interviews exist). Kaggle is a good source of datasets and example notebooks.</li>
 </ul>
 <div class="pager"><a href="data-science.html">← Data Science</a><a href="deep-learning.html">Deep Learning →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>

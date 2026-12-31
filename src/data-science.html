@@ -70,7 +70,7 @@ vals, vecs = np.linalg.eig(A)</code></pre>
 <tr><td>Normal</td><td>Many natural measurements, bell-shaped</td><td>Heights, measurement error</td></tr>
 </table>
 <p>The <strong>probability mass function</strong> (discrete) or <strong>density function</strong> (continuous) says how likely values are; the <strong>cumulative distribution function</strong> gives the probability of being at or below a value.</p>
-<p>The <strong>Central Limit Theorem</strong> says the averages of many samples form a roughly normal distribution, whatever the shape of the original data. It is why so much of inference works.</p>
+<p>The <strong>Central Limit Theorem</strong> says that, for independent samples from a distribution with finite variance, the averages approach a roughly normal distribution as the sample size grows. It is why so much of inference works.</p>
 <p><strong>Bayes' theorem</strong> updates a belief when new evidence arrives: <code>P(A|B) = P(B|A) · P(A) / P(B)</code>. It is the idea behind Naive Bayes classifiers.</p>
 
 <h2>Hypothesis testing</h2>

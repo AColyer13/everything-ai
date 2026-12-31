@@ -4,11 +4,89 @@ document.querySelectorAll('pre').forEach(pre=>{
   b.onclick=()=>{navigator.clipboard.writeText(pre.innerText.replace(/^Copy\n?/,'')).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})};
   pre.appendChild(b);
 });
+
+function syncHeaderHeight(){
+  const header=document.querySelector('header.top');
+  if(!header) return;
+  document.documentElement.style.setProperty('--header-h', header.getBoundingClientRect().height+'px');
+}
+syncHeaderHeight();
+window.addEventListener('resize', syncHeaderHeight);
+
+// Compact phone menu
+(function(){
+  const btn=document.querySelector('.menu-btn');
+  const nav=document.getElementById('site-nav');
+  const bar=document.querySelector('.bar');
+  if(!btn||!nav) return;
+  function setOpen(open){
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    nav.classList.toggle('open', open);
+    if(bar) bar.classList.toggle('menu-open', open);
+    syncHeaderHeight();
+  }
+  btn.addEventListener('click',()=>setOpen(btn.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',e=>{if(e.target.closest('a')) setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') setOpen(false)});
+  window.addEventListener('resize',()=>{
+    if(window.matchMedia('(min-width:901px)').matches) setOpen(false);
+  });
+})();
+
+// Desktop nav groups: close others when one opens, and close on Escape.
+// Phone groups stay open so every page link is reachable from the Menu.
+(function(){
+  const groups=[...document.querySelectorAll('.nav-group')];
+  if(!groups.length) return;
+  const phone=window.matchMedia('(max-width:900px)');
+  function syncGroups(){
+    groups.forEach(g=>{ g.open=phone.matches; });
+    syncHeaderHeight();
+  }
+  groups.forEach(g=>{
+    g.addEventListener('toggle',()=>{
+      if(phone.matches){
+        if(!g.open) g.open=true;
+        return;
+      }
+      if(!g.open) return;
+      groups.forEach(other=>{if(other!==g) other.open=false});
+      syncHeaderHeight();
+    });
+  });
+  document.addEventListener('click',e=>{
+    if(phone.matches) return;
+    if(e.target.closest('.nav-group')) return;
+    groups.forEach(g=>{g.open=false});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape' || phone.matches) return;
+    groups.forEach(g=>{g.open=false});
+  });
+  syncGroups();
+  phone.addEventListener('change', syncGroups);
+})();
+
+// Keep the desktop table of contents open; collapse it on phones
+(function(){
+  const panel=document.querySelector('.toc-panel');
+  if(!panel) return;
+  const mq=window.matchMedia('(min-width:901px)');
+  function sync(){ panel.open=mq.matches; }
+  sync();
+  mq.addEventListener('change', sync);
+})();
+
 // Table of contents highlight
 const links=[...document.querySelectorAll('aside.toc a')];
 if(links.length){
-  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);a&&a.classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+  const map=new Map();
+  links.forEach(a=>{
+    const id=a.getAttribute('href').slice(1);
+    if(!map.has(id)) map.set(id,[]);
+    map.get(id).push(a);
+  });
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));(map.get(e.target.id)||[]).forEach(a=>a.classList.add('on'))}})},{rootMargin:'-20% 0px -70% 0px'});
   document.querySelectorAll('main h2[id]').forEach(h=>io.observe(h));
 }
 // Site search (index built by build.py)
