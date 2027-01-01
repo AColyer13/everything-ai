@@ -51,7 +51,7 @@ Now summarize Report C in the same style.</code></pre>
 <h3>Weak versus strong</h3>
 <table>
 <tr><th>Weak</th><th>Strong</th></tr>
-<tr><td>"Tell me about this customer issue."</td><td>"Extract issue summary, likely cause, priority and recommended action from the text below. Return valid JSON with exactly those four keys, plus a two-column markdown table of the same fields. Use a neutral, professional tone."</td></tr>
+<tr><td>"Tell me about this customer issue."</td><td>"Extract issue summary, likely cause, priority and recommended action from the text below. Return only valid JSON with exactly those four keys. Use a neutral, professional tone."</td></tr>
 </table>
 <p>The strong version states the fields, the output format, the strictness and the tone, and it produces something a program can parse.</p>
 
@@ -165,7 +165,7 @@ print(ticket["priority"])</code></pre>
 <h3>Security, bias and privacy</h3>
 <ul>
 <li><strong>Common threats:</strong> data poisoning, model inversion, deepfakes and misinformation, and prompt injection.</li>
-<li><strong>Bias mitigation:</strong> fairness audits and diverse training data. If the bias comes from the base model you cannot remove it, so report it to the provider; supplying your own data through RAG can counter it.</li>
+<li><strong>Bias mitigation:</strong> fairness audits and diverse training data. Bias that comes from the base model is hard to remove completely. You can reduce it through evaluation, fine-tuning, guardrails or retrieval, and you should still report it to the provider.</li>
 <li><strong>Privacy practices:</strong> data anonymization and user-consent mechanisms. Federated learning keeps raw data on the device (phone keyboard suggestions are an example).</li>
 <li><strong>Cost and sustainability:</strong> data centres strain water and local ecology, memory and compute prices have risen sharply, and token costs are rising.</li>
 </ul>

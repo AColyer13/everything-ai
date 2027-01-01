@@ -3,38 +3,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deep Learning · Everything AI</title>
 <meta name="description" content="Neural nets, optimizers, CNNs, RNNs, transformers, PyTorch">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/deep-learning.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="Deep Learning · Everything AI">
+<meta property="og:description" content="Neural nets, optimizers, CNNs, RNNs, transformers, PyTorch">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/deep-learning.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deep Learning · Everything AI">
+<meta name="twitter:description" content="Neural nets, optimizers, CNNs, RNNs, transformers, PyTorch">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html" class=active>Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html">Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group current"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html" class="active" aria-current="page">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html">Loops</a></div></details><details class="nav-group"><summary>Build</summary><div class="nav-group-links"><a href="tools.html">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#why-deep-learning-and-when">Why deep learning, and when</a><a href="#the-perceptron-and-how-networks-learn">The perceptron and how networks learn</a><a href="#tensorflow-and-keras">TensorFlow and Keras</a><a href="#optimizers">Optimizers</a><a href="#making-training-work">Making training work</a><a href="#convolutional-neural-networks-cnns">Convolutional neural networks (CNNs)</a><a href="#transfer-learning">Transfer learning</a><a href="#object-detection-and-edge-deployment">Object detection and edge deployment</a><a href="#sequence-models-rnns">Sequence models: RNNs</a><a href="#transformers-and-bert">Transformers and BERT</a><a href="#autoencoders">Autoencoders</a><a href="#pytorch">PyTorch</a><a href="#more-details-and-specifics">More details and specifics</a></aside><main><h1>Deep Learning</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#why-deep-learning-and-when">Why deep learning, and when</a><a href="#the-perceptron-and-how-networks-learn">The perceptron and how networks learn</a><a href="#tensorflow-and-keras">TensorFlow and Keras</a><a href="#optimizers">Optimizers</a><a href="#making-training-work">Making training work</a><a href="#convolutional-neural-networks-cnns">Convolutional neural networks (CNNs)</a><a href="#transfer-learning">Transfer learning</a><a href="#object-detection-and-edge-deployment">Object detection and edge deployment</a><a href="#sequence-models-rnns">Sequence models: RNNs</a><a href="#transformers-and-bert">Transformers and BERT</a><a href="#autoencoders">Autoencoders</a><a href="#pytorch">PyTorch</a><a href="#more-details-and-specifics">More details and specifics</a></nav></details></aside><main id="main"><h1>Deep Learning</h1>
 <p class="lede">Deep learning uses neural networks with many layers to learn features directly from raw data such as pixels, audio and text. It powers modern vision, speech and language systems.</p>
 
 <h2 id="why-deep-learning-and-when">Why deep learning, and when</h2>
 <p>Classical ML needs you to design features by hand. Deep networks learn their own features, which is why they dominate images, audio and language. The price is that they need lots of data, lots of compute and careful tuning.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th></th><th>Classical ML</th><th>Deep learning</th></tr>
 <tr><td>Best for</td><td>Tabular data, small to medium datasets</td><td>Images, audio, text, very large datasets</td></tr>
 <tr><td>Features</td><td>Engineered by you</td><td>Learned by the network</td></tr>
 <tr><td>Compute</td><td>CPU is usually enough</td><td>GPU recommended</td></tr>
 <tr><td>Explainability</td><td>Often easy</td><td>Harder</td></tr>
-</table>
+</table></div>
 <p>The field took off in the last decade through three things arriving together: big datasets, GPUs, and better training tricks. Typical applications are image recognition, translation, speech assistants, recommendations, medical imaging and self-driving perception. Challenges include data hunger, cost, overfitting, bias in data, and black-box behaviour.</p>
 
 <h2 id="the-perceptron-and-how-networks-learn">The perceptron and how networks learn</h2>
 <p>A <strong>perceptron</strong> is one artificial neuron: multiply each input by a weight, add a bias, and pass the sum through an <strong>activation function</strong>.</p>
 <pre><code>z = w1*x1 + w2*x2 + ... + b
 output = activation(z)</code></pre>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Activation</th><th>Shape</th><th>Typical use</th></tr>
 <tr><td>Sigmoid</td><td>Squashes to 0..1</td><td>Binary output probability</td></tr>
 <tr><td>Tanh</td><td>Squashes to -1..1</td><td>Inside LSTM and GRU cells; older hidden layers</td></tr>
 <tr><td>ReLU</td><td>max(0, z)</td><td>Default for hidden layers</td></tr>
 <tr><td>Softmax</td><td>Probabilities that sum to 1</td><td>Multi-class output</td></tr>
-</table>
+</table></div>
 <p>Without activation functions, stacking layers would collapse into one linear function. A single perceptron can only draw a straight boundary, so it cannot solve problems like XOR; hidden layers remove that limit.</p>
 <h3 id="training-in-four-repeating-steps">Training in four repeating steps</h3>
 <ol class="steps">
@@ -44,12 +58,12 @@ output = activation(z)</code></pre>
 <li><strong>Update:</strong> nudge each weight against its gradient, scaled by the <strong>learning rate</strong>. Repeat over many <strong>epochs</strong>.</li>
 </ol>
 <h3 id="loss-functions">Loss functions</h3>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Task</th><th>Loss</th></tr>
 <tr><td>Regression</td><td>Mean squared error, mean absolute error</td></tr>
 <tr><td>Binary classification</td><td>Binary cross-entropy</td></tr>
 <tr><td>Multi-class classification</td><td>Categorical cross-entropy</td></tr>
-</table>
+</table></div>
 
 <h2 id="tensorflow-and-keras">TensorFlow and Keras</h2>
 <p>TensorFlow works on <strong>tensors</strong> (n-dimensional arrays). Keras is its friendly model-building layer. Use the <strong>Sequential API</strong> for a simple stack of layers and the <strong>Functional API</strong> for branches, multiple inputs or outputs. TensorFlow Playground is a free browser tool for building intuition on tiny networks.</p>
@@ -69,14 +83,14 @@ history = model.fit(X_train, y_train, validation_split=0.2, epochs=50, batch_siz
 
 <h2 id="optimizers">Optimizers</h2>
 <p>An optimizer decides how to use the gradient. They build on each other:</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Optimizer</th><th>Key idea</th></tr>
 <tr><td>SGD</td><td>Step downhill using a small batch of data at a time</td></tr>
 <tr><td>Momentum</td><td>Keep a running velocity so steps smooth out and roll through flat spots</td></tr>
 <tr><td>Adagrad</td><td>Give rarely-updated parameters bigger steps</td></tr>
 <tr><td>Adadelta, RMSProp</td><td>Adapt step sizes using a moving window of recent gradients, fixing Adagrad's ever-shrinking steps</td></tr>
 <tr><td>Adam</td><td>Momentum plus RMSProp. The usual first choice</td></tr>
-</table>
+</table></div>
 
 <h2 id="making-training-work">Making training work</h2>
 <ul>
@@ -89,12 +103,12 @@ history = model.fit(X_train, y_train, validation_split=0.2, epochs=50, batch_siz
 
 <h2 id="convolutional-neural-networks-cnns">Convolutional neural networks (CNNs)</h2>
 <p>CNNs are built for images. Instead of connecting every pixel to every neuron, small <strong>filters</strong> slide across the image and detect local patterns such as edges, then textures, then object parts in later layers. Filters are shared across the image, which cuts parameters dramatically.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Layer</th><th>Does</th></tr>
 <tr><td>Convolution</td><td>Applies filters to produce feature maps</td></tr>
 <tr><td>Pooling (max or average)</td><td>Shrinks the maps and adds tolerance to small shifts</td></tr>
 <tr><td>Flatten and dense</td><td>Turns features into a final decision</td></tr>
-</table>
+</table></div>
 <pre><code>cnn = keras.Sequential([
     keras.layers.Input(shape=(64, 64, 3)),
     keras.layers.Conv2D(32, 3, activation="relu"), keras.layers.MaxPooling2D(),
@@ -193,6 +207,6 @@ for epoch in range(20):
 <li><code>autograd</code> computes gradients, <code>torch.nn</code> holds layers and <code>torch.optim</code> holds optimizers. <code>Dataset</code> and <code>DataLoader</code> feed batches; <code>ToTensor</code> converts images and scales them to 0 to 1; a <code>Lambda</code> transform can one-hot encode labels; <code>DataParallel</code> uses several GPUs (<code>DistributedDataParallel</code> is the recommended option).</li>
 </ul>
 <div class="pager"><a href="machine-learning.html">← Machine Learning</a><a href="generative-ai.html">Generative AI →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>

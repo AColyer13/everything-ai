@@ -14,10 +14,10 @@
 <h2>The ML pipeline</h2>
 <ol class="steps">
 <li><strong>Define the problem</strong> and the metric that counts as success.</li>
-<li><strong>Prepare data:</strong> clean, encode categories, scale, split.</li>
+<li><strong>Split first,</strong> then clean. Fit encoders, imputers and scalers on the training data only, and apply those fitted transformers to validation and test data.</li>
 <li><strong>Train</strong> one or more models on the training set.</li>
-<li><strong>Evaluate</strong> on data the model has not seen.</li>
-<li><strong>Tune and compare</strong> models and settings.</li>
+<li><strong>Tune and compare</strong> models and settings on training folds or a validation set.</li>
+<li><strong>Evaluate once</strong> on the held-out test set, which the model has not seen.</li>
 <li><strong>Deploy and monitor</strong> (MLOps): track performance, retrain when data drifts.</li>
 </ol>
 
@@ -190,7 +190,7 @@ vote = VotingClassifier([("lr", LogisticRegression(max_iter=1000)),
 <h3>Delivering a model</h3>
 <ul>
 <li><strong>Save the scaler and the model together</strong> (pickle or joblib). New data goes through the same fitted scaler (<code>transform</code>, never <code>fit</code>) with the <strong>same column order</strong> as training, and predictions may need an inverse transform back to real units.</li>
-<li><strong>Test-time rules (example: the Mercedes dataset):</strong> decide zero-variance columns from the training set only. Fit label encoders on train and test combined so unseen categories do not break prediction (a common shortcut; a stricter option is an encoder fitted on train only that handles unknown categories). Fit PCA on train and only transform test. Wrap the steps in a reusable, documented function: no process should be manual.</li>
+<li><strong>Test-time rules (example: the Mercedes dataset):</strong> decide zero-variance columns from the training set only. Fit encoders on the training data only, for example <code>OneHotEncoder(handle_unknown="ignore")</code> inside a pipeline, so unseen categories at prediction time do not break the model. Fit PCA on train and only transform test. Wrap the steps in a reusable, documented function: no process should be manual.</li>
 <li><strong>MLOps:</strong> three phases (design, model development, operations) with CI/CD; tools include MLflow, DVC and H2O.</li>
 <li><strong>Library breakage:</strong> newer pandas errors on <code>df.corr()</code> with text columns (use <code>numeric_only=True</code>) and newer scikit-learn makes many optional parameters keyword-only. Read the error and the docs.</li>
 <li><strong>Typical project timeline (varies widely):</strong> data collection 1 to 2 weeks, pre-processing 2.5 to 3 months, then feasibility; 1 to 2 months of support after delivery; retrain after 7 to 8 months or a data shift.</li>

@@ -3,20 +3,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tools · Everything AI</title>
 <meta name="description" content="Claude, Grok, Cursor, Antigravity, ChatGPT, OpenClaw, OpenCode, Hugging Face and Unsloth">
+<link rel="canonical" href="https://acolyer13.github.io/everything-ai/tools.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everything AI">
+<meta property="og:title" content="Tools · Everything AI">
+<meta property="og:description" content="Claude, Grok, Cursor, Antigravity, ChatGPT, OpenClaw, OpenCode, Hugging Face and Unsloth">
+<meta property="og:url" content="https://acolyer13.github.io/everything-ai/tools.html">
+<meta property="og:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tools · Everything AI">
+<meta name="twitter:description" content="Claude, Grok, Cursor, Antigravity, ChatGPT, OpenClaw, OpenCode, Hugging Face and Unsloth">
+<meta name="twitter:image" content="https://acolyer13.github.io/everything-ai/assets/screenshot-home.png">
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
-<nav class="main"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="tools.html" class=active>Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a><a href="loops.html">Loops</a><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Site"><details class="nav-group"><summary>Learn</summary><div class="nav-group-links"><a href="python.html">Python</a><a href="data-science.html">Data Science</a><a href="machine-learning.html">Machine Learning</a><a href="deep-learning.html">Deep Learning</a><a href="generative-ai.html">Generative AI</a></div></details><details class="nav-group"><summary>Practice</summary><div class="nav-group-links"><a href="playbook.html">Project Playbook</a><a href="case-studies.html">Case Studies</a><a href="loops.html">Loops</a></div></details><details class="nav-group current"><summary>Build</summary><div class="nav-group-links"><a href="tools.html" class="active" aria-current="page">Tools</a><a href="mcp.html">MCP</a><a href="slms.html">SLMs</a><a href="models.html">Models</a><a href="hardware.html">Hardware</a><a href="llm.html">Creating an LLM</a><a href="fine-tuning.html">Finetuning an LLM</a></div></details><details class="nav-group"><summary>Reference</summary><div class="nav-group-links"><a href="history.html">History of AI</a><a href="pioneers.html">AI Pioneers</a><a href="llm-pioneers.html">LLM Pioneers</a><a href="glossary.html">Glossary</a></div></details></nav>
+<div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
-<div class="wrap"><aside class="toc"><h4>On this page</h4><a href="#at-a-glance">At a glance</a><a href="#how-to-choose">How to choose</a><a href="#sources">Sources</a></aside><main><h1>Tools</h1>
+<div class="wrap"><aside class="toc"><details class="toc-panel"><summary>On this page</summary><nav aria-label="On this page"><a href="#at-a-glance">At a glance</a><a href="#how-to-choose">How to choose</a><a href="#sources">Sources</a></nav></details></aside><main id="main"><h1>Tools</h1>
 <p class="lede">Seven AI tools you will run into (Claude, Grok, Cursor, Antigravity, ChatGPT, OpenClaw and OpenCode), plus two open-model resources: Hugging Face and Unsloth. What each one is, where you can use it, and when to pick it.</p>
 <div class="callout note"><strong class="t">About this page</strong><p>These products change every few months (names, plans, models, even who owns them), so treat the details as a snapshot from November 2026 and check each maker's own site before relying on them. Prices are deliberately left out.</p></div>
 
 <h2 id="at-a-glance">At a glance</h2>
 <p>Two words matter here. A <strong>web app</strong> is a chat you open in a browser. A <strong>CLI</strong> (command-line interface) is a program you run in a terminal, where it can read your files, run commands and edit code on your computer. Many tools now offer both.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Tool</th><th>Made by</th><th>Web app</th><th>CLI</th><th>Best known for</th></tr>
 <tr><td><a href="#claude">Claude</a></td><td>Anthropic</td><td>Yes</td><td>Yes (Claude Code)</td><td>Writing, reasoning and coding agents</td></tr>
 <tr><td><a href="#grok">Grok</a></td><td>xAI</td><td>Yes</td><td>Yes (Grok Build)</td><td>Chat tied to X, plus a coding agent</td></tr>
@@ -27,7 +41,7 @@
 <tr><td><a href="#opencode">OpenCode</a></td><td>Anomaly (open source)</td><td>No</td><td>Yes (terminal app)</td><td>An open, model-agnostic coding agent</td></tr>
 <tr><td><a href="#hugging-face">Hugging Face</a></td><td>Hugging Face</td><td>Yes (huggingface.co)</td><td>Yes (command-line tool)</td><td>The hub where open models and datasets are shared</td></tr>
 <tr><td><a href="#unsloth">Unsloth</a></td><td>Unsloth AI (open source)</td><td>Local web app (Unsloth Studio)</td><td>Python library</td><td>Faster, lighter fine-tuning and ready-made quantized models</td></tr>
-</table>
+</table></div>
 
 <h2 id="tool-claude">Claude</h2>
 <p id="claude"><strong>Made by:</strong> Anthropic. <strong>Type:</strong> assistant and coding agent, available as both a <strong>web app</strong> and a <strong>CLI</strong>.</p>
@@ -119,7 +133,7 @@
 
 <h2 id="running-models-locally">Running models locally: Ollama, LM Studio, vLLM and Strata</h2>
 <p>The tools above are assistants. These four are the <strong>engines and apps that run open models on your own hardware</strong>. Hardware and model choices are on the <a href="models.html">Models</a> page.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th></th><th>Ollama</th><th>LM Studio</th><th>vLLM</th><th>Strata</th></tr>
 <tr><td>What it is</td><td>Command-line tool and local server</td><td>Desktop app with a visual interface</td><td>High-throughput serving engine</td><td>Engine for large MoE models that spill into RAM and SSD</td></tr>
 <tr><td>Best for</td><td>Developers who want a simple <code>ollama run</code></td><td>Beginners who want to browse, download and chat</td><td>Production servers handling many users</td><td>Running Qwen3.8-Flash-Next (125B) or DeepSeek V4.1-Flash on a consumer PC</td></tr>
@@ -130,7 +144,7 @@
 <tr><td>Serves an API</td><td>Yes, with an OpenAI-compatible endpoint</td><td>Yes, local server mode</td><td>Yes, OpenAI-compatible</td><td>Yes, OpenAI- and Anthropic-compatible</td></tr>
 <tr><td>Licence</td><td>Open source</td><td>Free to use, closed source app</td><td>Open source (Apache 2.0)</td><td>Open source (MIT)</td></tr>
 <tr><td>Limits</td><td>Not built for heavy multi-user load</td><td>Single user, GUI-centered</td><td>Needs real GPU memory, less friendly on laptops</td><td>Short list of supported models; new and fast-changing</td></tr>
-</table>
+</table></div>
 <h3 id="ollama">Ollama</h3>
 <p>The easiest developer route: install it, run <code>ollama run &lt;model&gt;</code>, and it downloads and serves the model. Many coding agents (including OpenCode) can use it as their backend. Good default for a laptop or a single GPU.</p>
 <h3 id="lm-studio">LM Studio</h3>
@@ -142,7 +156,7 @@
 <div class="callout tip"><strong class="t">Which one?</strong><p>Start with <strong>LM Studio</strong> or <strong>Ollama</strong>. Move to <strong>vLLM</strong> when you need to serve many users. Try <strong>Strata</strong> only if you specifically want a model too large for your VRAM, such as the 125B Qwen model, on a gaming PC.</p></div>
 
 <h2 id="how-to-choose">How to choose</h2>
-<table>
+<div class="table-wrap"><table>
 <tr><th>If you want to...</th><th>Start with</th></tr>
 <tr><td>Ask questions, draft and learn</td><td>ChatGPT or Claude (web app)</td></tr>
 <tr><td>Let an agent change code in a project, from the terminal</td><td>Claude Code, Grok Build, Antigravity CLI or OpenCode</td></tr>
@@ -152,7 +166,7 @@
 <tr><td>Find or download an open model or dataset</td><td>Hugging Face</td></tr>
 <tr><td>Fine-tune a model on one consumer GPU</td><td>Unsloth</td></tr>
 <tr><td>Message an assistant from your phone that acts on your own machine</td><td>OpenClaw (with care)</td></tr>
-</table>
+</table></div>
 <div class="callout tip"><strong class="t">The tool matters less than the loop</strong><p>Whichever tool you pick, results come from the same habits: a clear goal, a way to check the output (tests, a rubric), small steps, and a human review. The <a href="loops.html">Loops</a> page lists the patterns, and <a href="fine-tuning.html">Finetuning an LLM</a> and <a href="llm.html">Creating an LLM</a> cover the models underneath.</p></div>
 
 <h2 id="sources">Sources</h2>
@@ -167,6 +181,6 @@
 <li><a href="https://en.wikipedia.org/wiki/Cursor_(code_editor)" target="_blank" rel="noopener">Cursor (code editor) (Wikipedia)</a></li>
 </ul>
 <div class="pager"><a href="case-studies.html">← Case Studies</a><a href="mcp.html">MCP →</a></div></main></div>
-<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI.</footer>
+<footer>Everything AI · a study guide to Python, data science, machine learning, deep learning and generative AI. · <a href="https://github.com/AColyer13/everything-ai">GitHub</a></footer>
 <script src="assets/search-index.js"></script><script src="assets/app.js"></script>
 </body></html>
