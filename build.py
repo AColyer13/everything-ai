@@ -168,6 +168,7 @@ def page(i):
 <header class="top"><div class="bar">
 <a class="logo" href="index.html">Everything <b>AI</b></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<button class="search-btn" type="button" aria-expanded="false" aria-controls="q">Search</button>
 <nav class="main" id="site-nav" aria-label="Site">{nav}</nav>
 <div class="search"><label class="visually-hidden" for="q">Search</label><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"><div id="results"></div></div>
 </div></header>
